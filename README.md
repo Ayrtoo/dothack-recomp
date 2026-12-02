@@ -17,20 +17,25 @@
 ---
 
 > [!IMPORTANT]
-> **.hack//Recompilation is in early development and is not yet a playable replacement for the original games.**
+> **All four `.hack//IMOQ` PAL games are playable natively on Windows at full feature parity** — **`.hack//INFECTION` (`SLES-52237`)**, **`.hack//MUTATION` (`SLES-52467`)**, **`.hack//OUTBREAK` (`SLES-52469`)**, and **`.hack//QUARANTINE` (`SLES-52468`)** — sharing one unified `PS2Recomp` runtime with:
+> - **Hardware Vulkan GS & Modern Presentation**: 1x–4x internal scaling, 4x MSAA, 3D trilinear mipmaps, 16x anisotropic filtering, two-level Vulkan texture & persistent descriptor caching, double-buffered zero-copy Win32 GL interop, 4-tap SSAA + CAS sharpening (`--sharpness`), IGN deband dithering (`--dither`), gamma & post-FX presets (`--post-fx off|crt|vibrant`), opt-in **Depth- & HUD-Aware 60 FPS GPU motion-compensated 3D frame interpolation** (`--frame-interp`, `Ctrl+F4`), and async HD texture dumping / 128 MiB LRU packs (`--texture-pack`).
+> - **True Hor+ Widescreen**: `4:3`, `16:10`, `16:9`, `21:9`, and `Auto` with aspect-correct 4:3 HUD/portraits/minimaps/menus, seamless edge-to-edge menu backdrops, full-width 3D battle VFX, and world-projected battle UI (HP bars, target reticles, `[ENEMY]` tags, damage numbers, speech bubbles).
+> - **Full Audio + SPU2 Hardware DSP**: PSS MPEG2 A/V sync + SPU2 Gaussian interpolation, 16-bit AutoDMA `BVOL`/`MMIX`, smooth hardware sweeps, **hardware `NON` noise generator & `PMON` pitch modulation**, C1 soft-knee limiter, **24 kHz 39-tap FIR + full IIR/Comb/All-Pass SPU2 hardware reverb on both cores** (`SD_REV_MODE_SPACE`), `F3` mute, and Master Volume / Mute-on-Unfocus mixer.
+> - **Controllers, QoL & Visual Save States**: XInput **and native zero-SDK PlayStation DualShock 4 / DualSense (+Edge) USB & Bluetooth HID + hot-plug reconnect + dual-motor rumble + lightbar status pulses**, couch `F2` chord (`PS/Guide` or `Select+R3`), Classic & Modern KB+M presets, **4-Tab `F2` Quick Settings (`Display` | `Audio & FX` | `Controls` | `States`) + interactive Controls Remapper**, Fast-Forward (`F4`/`` ` ``), Pause-on-Unfocus (`--pause-unfocused`), timestamped PNG screenshots (`F12`), **Instant Save States with embedded `240×120` thumbnails** (`F1` / `Shift+F1` / `Ctrl+1..5` LZ4 `PS2RSTAT`), and **shared virtual `mc0` Memory Card carryover (`Part 1 → Part 2 → Part 3 → Part 4`) with atomic writes + 5-copy rolling `.backups/`** + PS2 save importer (`tools/scripts/import_ps2_save.py`).
+> - **Full PAL Multi-Language Pipeline (`En/Fr/De/It/Es`)**: `-DDOTHACK_PAL_LANG=E|F|G|I|S` with automatic relocation of all 62 SDK stubs and 36/36 (35/35 Quarantine) CyberConnect2 engine hooks across all 16 non-English PAL ELFs (end-to-end verified on French `HACK.01F`).
 >
-> Development currently focuses on **.hack//INFECTION**. The game boots through the logo sequence and OPENING movie with working video, audio, A/V synchronization, and corrected 4:3 presentation. The next major milestones are reaching the main menu and implementing keyboard/gamepad input.
+> See **[docs/LAUNCHING_AND_CLI.md](docs/LAUNCHING_AND_CLI.md)** for the complete multi-game launching guide, shared `mc0` & community PS2 save import, Save States, 60 FPS GPU interpolation, post-FX, DualSense/remapper controls, HD texture pack tools, `settings.ini` schema, environment variables, and PAL multi-language (`--lang E|F|G|I|S`) build instructions, and **[docs/60FPS_RESEARCH.md](docs/60FPS_RESEARCH.md)** for the `gcmn.prg` frame-rate reverse-engineering study.
 
 ## The IMOQ Games
 
-The project is intended to support the complete original four-game `.hack` series released for the PlayStation 2.
+The project supports the complete original four-game `.hack` quadrilogy released for the PlayStation 2.
 
-| Game | US Product ID | Reference Hash | Current Project Status |
-|---|---|---|---|
-| **.hack//INFECTION Part 1** | `SLUS-20267` | TBD | 🟡 **Active development** |
-| **.hack//MUTATION Part 2** | `SLUS-20562` | TBD |➖ Not started |
-| **.hack//OUTBREAK Part 3** | `SLUS-20563` | TBD | ➖ Not started |
-| **.hack//QUARANTINE Part 4** | `SLUS-20564` | TBD | ➖ Not started |
+| Game | Product IDs | Boot ELF | Native Executable | Current Project Status |
+|---|---|---|---|---|
+| **.hack//INFECTION Part 1** | `SLES-52237` (PAL) / `SLUS-20267` (US) | `HACK.01E` | `dothack-infection-recomp.exe` | ✅ **Playable natively on Windows (PAL)** |
+| **.hack//MUTATION Part 2** | `SLES-52467` (PAL) / `SLUS-20562` (US) | `HACK.02E` | `dothack-mutation-recomp.exe` | ✅ **Playable natively on Windows (PAL)** |
+| **.hack//OUTBREAK Part 3** | `SLES-52469` (PAL) / `SLUS-20563` (US) | `HACK.03E` | `dothack-outbreak-recomp.exe` | ✅ **Playable natively on Windows (PAL)** |
+| **.hack//QUARANTINE Part 4** | `SLES-52468` (PAL) / `SLUS-20564` (US) | `HACK.04E` | `dothack-quarantine-recomp.exe` | ✅ **Playable natively on Windows (PAL)** |
 
 ## Status Legend
 
@@ -43,168 +48,161 @@ The project is intended to support the complete original four-game `.hack` serie
 
 ## Current Progress
 
-### Per-Game Progress
+### Per-Game Progress (Europe PAL — `En,Fr,De,Es,It`)
 
 | Feature | INFECTION | MUTATION | OUTBREAK | QUARANTINE |
 |---|:---:|:---:|:---:|:---:|
-| Recompilation target generated | ✅ | ➖ | ➖ | ➖ |
-| Runtime boot / initialization | ✅ | ➖ | ➖ | ➖ |
-| Initial logo sequence | ✅ | ➖ | ➖ | ➖ |
-| PSS video playback | ✅ | ➖ | ➖ | ➖ |
-| PSS movie audio | ✅ | ➖ | ➖ | ➖ |
-| Stable movie buffering | ✅ | ➖ | ➖ | ➖ |
-| Long-form A/V synchronization | ✅ | ➖ | ➖ | ➖ |
-| Correct native 4:3 presentation | ✅ | ➖ | ➖ | ➖ |
-| Main menu | 🟡 | ➖ | ➖ | ➖ |
-| Keyboard input | ❌ | ➖ | ➖ | ➖ |
-| Gamepad input | ❌ | ➖ | ➖ | ➖ |
-| Playable gameplay | ➖ | ➖ | ➖ | ➖ |
-| Save / load behavior | ➖ | ➖ | ➖ | ➖ |
-| IMOQ save-data conversion | ➖ | ➖ | ➖ | ➖ |
+| Recompilation target generated (base + 4 MWo3 overlays) | ✅ | ✅ | ✅ | ✅ |
+| Runtime boot / initialization | ✅ | ✅ | ✅ | ✅ |
+| Initial logo sequence & PSS opening movie | ✅ | ✅ | ✅ | ✅ |
+| PSS movie audio & A/V synchronization | ✅ | ✅ | ✅ | ✅ |
+| Title screen, New Game / Load Game & ALTIMIT Desktop apps | ✅ | ✅ | ✅ | ✅ |
+| Keyboard, interactive `F2` Controls Remapper, Modern KB+M, mouse camera, XInput & native Sony DS4/DualSense (+USB/BT rumble, hot-plug & lightbar) | ✅ | ✅ | ✅ | ✅ |
+| 3D Gameplay (Root Towns, Chaos Gate, Fields, Combat, Dungeons, Cutscenes, Late-Game Servers `Δ/Θ/Λ/Σ/Ω`) | ✅ | ✅ | ✅ | ✅ |
+| SPU2 Audio (ADPCM + AutoDMA, Gaussian interp, **Hardware `NON`/`PMON` + 24 kHz Reverb DSP**, `F3` mute) | ✅ | ✅ | ✅ | ✅ |
+| Hardware Vulkan GS (1x–4x scale, 4x MSAA, mipmaps, 16x AF, 2-level tex/desc cache, double-buffered GL interop, CAS/Post-FX, **Depth+HUD 60 FPS GPU Interp**, HD packs) | ✅ | ✅ | ✅ | ✅ |
+| Selectable Aspect Ratios (`4:3`/`16:10`/`16:9`/`21:9`/`Auto`) + 4:3 HUD, full-width 3D VFX & world-projected battle UI | ✅ | ✅ | ✅ | ✅ |
+| 4-Tab `F2` Menu (`States` thumbnails + Remapper), couch `PS`/`Select+R3` chord, Fast-Forward (`F4`/`` ` ``), Pause-on-Unfocus, `F12` Screenshots & `settings.ini` | ✅ | ✅ | ✅ | ✅ |
+| **Instant Save States** (`F1` / `Shift+F1` / `Ctrl+1..5` + `F2 → States` embedded `240×120` thumbnails) | ✅ | ✅ | ✅ | ✅ |
+| Memory Card Save / Load (`mc0`) with **atomic writes + 5-copy rolling `.backups/`** & PS2 Save Importer (`.psv`/`.psu`/`.max`/`.cbs`/`.sps`/`.xps`) | ✅ | ✅ | ✅ | ✅ |
+| Shared `mc0` IMOQ Clear-Data (`Data Flag`) conversion (`CONVERT` P1→P2→P3→P4) | ✅ | ✅ | ✅ | ✅ |
+
+## Quick Start — Launching & CLI
+
+> Full documentation: **[docs/LAUNCHING_AND_CLI.md](docs/LAUNCHING_AND_CLI.md)**
+
+From the repository root on Windows (all 4 games share `%LOCALAPPDATA%\dothack-recomp\settings.ini` and auto-use `game\mc0\` when present for seamless IMOQ save carryover):
+
+```powershell
+# Unified multi-game launcher (-Game infection | mutation | outbreak | quarantine):
+.\play_dothack.ps1 -Game mutation -Configure
+.\play_dothack.ps1 -Game outbreak -Aspect 21:9 -Resolution 3440x1440 -Fullscreen -GsScale 3 -Msaa 4 -Aniso 16
+.\play_dothack.ps1 -Game quarantine -Aspect 16:9 -Resolution 2560x1440 -Fullscreen -GsScale 3 -Msaa 4 -Aniso 16
+
+# Dedicated per-game PowerShell launchers (all support -Configure, -Mc0, -Iso, and all CLI flags):
+.\play_infection.ps1 -Configure
+.\play_mutation.ps1
+.\play_outbreak.ps1
+.\play_quarantine.ps1
+
+# Dedicated per-game Batch launchers (double-click or forward CLI flags directly):
+.\play_infection.bat --aspect 21:9 --resolution 3440x1440 --fullscreen --gs-scale 3 --msaa 4 --aniso 16
+.\play_mutation.bat --aspect 21:9 --resolution 3440x1440 --fullscreen --gs-scale 3 --msaa 4 --aniso 16
+.\play_outbreak.bat --aspect 21:9 --resolution 3440x1440 --fullscreen --gs-scale 3 --msaa 4 --aniso 16
+.\play_quarantine.bat --aspect 21:9 --resolution 3440x1440 --fullscreen --gs-scale 3 --msaa 4 --aniso 16
+```
+
+### Key In-Game Hotkeys
+
+- **`F1` / `Shift+F1`** — Quick Save / Quick Load State · **`Ctrl+1..5`** — Select Save Slot (`1`–`5`)
+- **`F2`** (or gamepad **`PS/Guide`** / **`Select+R3`**) — 4-Tab Quick Settings Menu (`Display` | `Audio & FX` | `Controls` | `States` with live save-state thumbnails + Interactive Controls Remapper; keyboard, mouse & gamepad navigable; auto-saved to `%LOCALAPPDATA%\dothack-recomp\settings.ini`)
+- **`F3`** — Mute / Unmute Master Audio
+- **`F4`** (or hold `` ` ``) — Fast-Forward (`2x` / `3x`) · **`Ctrl+F4`** — Cycle 60 FPS 3D GPU Frame Interpolation (`Off` / `60` / `Auto`)
+- **`F5`** (or hold **Right Mouse Button**) — Mouse-Look Camera (`Esc` releases)
+- **`F6`** — Cycle MSAA (`1x` / `2x` / `4x`) · **`F7`** — Cycle Aspect (`4:3` / `16:10` / `16:9` / `21:9` / `Auto`) · **`F8`** — Cycle GPU Scale (`1x`–`4x`)
+- **`F9`** — Cycle FPS Cap · **`F10`** — Cycle Filter (`Sharp` / `Bilinear` / `Nearest`) · **`F11`** / **`Alt+Enter`** — Borderless Fullscreen
+- **`F12`** — Save Timestamped Screenshot (PNG to `%LOCALAPPDATA%\dothack-recomp\screenshots\`)
 
 ## Project Goals
 
-`.hack//Recompilation` is intended to do more than simply make the games boot. The long-term goal is to create a maintainable native recompilation of the complete IMOQ series while keeping an accurate mode for the original experience and leaving room for optional modern enhancements.
+`.hack//Recompilation` aims to provide a maintainable native recompilation of the complete IMOQ series while keeping an accurate 4:3/50 Hz baseline alongside optional modern visual and control enhancements.
 
 | Goal | Status |
 |---|:---:|
-| Accurate original 4:3 presentation | ✅ |
-| Generalized PSS movie playback | 🟡 |
-| Keyboard input | ❌ |
-| Modern gamepad input | ❌ |
-| Main-menu and gameplay compatibility | 🟡 |
-| Accurate PS2 audio / RPC behavior | 🟡 |
-| Eliminate temporary compatibility shims | 🟡 |
-| Configurable internal resolution scaling | ➖ |
-| 720p / 1080p / 1440p / 4K rendering options | ➖ |
-| True widescreen rendering without stretching | ➖ |
-| Widescreen-aware HUD / 2D presentation | ➖ |
-| Preserve original behavior as a selectable baseline | 🟡 |
+| Accurate original 4:3 presentation & CPU GS baseline | ✅ |
+| Generalized PSS movie playback & audio sync | ✅ |
+| Keyboard, mouse camera & modern gamepad (+XInput rumble) | ✅ |
+| Main-menu, ALTIMIT Desktop, and 3D gameplay compatibility | ✅ |
+| Memory Card save / load (`mc0`) | ✅ |
+| Configurable internal resolution scaling (Vulkan 1x–4x + 4x MSAA + mipmaps) | ✅ |
+| Selectable output resolutions (`800×600` up to `3840×2160` / `3440×1440` + custom) | ✅ |
+| True Hor+ widescreen (`16:10`, `16:9`, `21:9`, `Auto`) without stretching | ✅ |
+| Widescreen-aware 4:3 HUD, minimaps & world-projected battle UI | ✅ |
+| Complete PAL IMOQ quadrilogy (INFECTION, MUTATION, OUTBREAK, QUARANTINE) + shared `mc0` | ✅ |
+| Full-campaign playthrough verification & US (`SLUS`) region support | 🟡 |
 
-## Current Development Priorities
+## Building (Windows / MSVC 14.44)
 
-The immediate priorities are:
+From the repository root (no Vulkan SDK required):
 
-1. **Reach the INFECTION main menu.**
-2. **Connect keyboard input to the PS2 pad path.**
-3. **Connect modern gamepad input to the same emulated controller path.**
-4. Continue from the menu into normal gameplay.
-5. Generalize working systems so they can later be tested against MUTATION, OUTBREAK, and QUARANTINE.
-
-## Building
-
-Development currently uses the `build/app` CMake tree.
-
-From the repository root:
-
-```bash
-cmake --build build/app \
-    --target ps2EntryRunner \
-    -j"$(nproc)"
+```cmd
+call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+cmake --build build/app --config Release --target dothack_all --parallel
 ```
 
-The current INFECTION runner is:
+All four sibling Release executables are emitted into `build/app/extern/PS2Recomp/ps2xRuntime/` sharing a single `ps2_runtime` static library:
+- `dothack-infection-recomp.exe` (target `ps2EntryRunner`)
+- `dothack-mutation-recomp.exe` (target `dothack_mutation`)
+- `dothack-outbreak-recomp.exe` (target `dothack_outbreak`)
+- `dothack-quarantine-recomp.exe` (target `dothack_quarantine`)
 
-```text
-build/app/extern/PS2Recomp/ps2xRuntime/dothack-infection-recomp
-```
-
-A development run currently uses:
-
-```bash
-./build/app/extern/PS2Recomp/ps2xRuntime/dothack-infection-recomp \
-    ./game/infection/SLUS_202.67
-```
-
-The project is currently developed and tested primarily on Linux.
+See [docs/LAUNCHING_AND_CLI.md](docs/LAUNCHING_AND_CLI.md#13-building-regenerating--running-tests-on-windows) for individual targets, PAL recompilation pipeline (`tools/scripts/build_pal_pipeline.py`), and unit-test commands.
 
 ## Project Structure
 
-The repository is organized around a shared recompilation/runtime layer with game-specific configuration and generated code.
-
 ```text
-dothack-recompilation/
+dothack-recomp/
 ├── build/
-│   └── app/                 # Current application build tree
-├── config/
-│   ├── recomp/              # Recompiler configuration
-│   └── symbols/             # Game symbol information
+│   ├── app/                      # 4-game native executables + shared ps2_runtime build tree
+│   └── tools/                    # Recompiler (ps2_analyzer / ps2_recomp) & ps2x_tests build tree
+├── config/pal/                   # Per-game PAL recompiler & overlay configs (infection..quarantine)
+├── docs/
+│   ├── LAUNCHING_AND_CLI.md      # Complete multi-game launcher, CLI, mc0, hotkey, HD pack & INI ref
+│   └── 60FPS_RESEARCH.md         # gcmn.prg 30 FPS vs 60 FPS reverse-engineering findings
 ├── extern/
-│   └── PS2Recomp/           # Project PS2Recomp fork / submodule
-├── game/
-│   └── infection/           # User-provided INFECTION game files
-├── generated/
-│   └── SLUS_202.67/         # Generated INFECTION recompilation sources
+│   └── PS2Recomp/                # Project PS2Recomp fork / submodule
+├── game/                         # User-provided PAL ISOs, extracted disc files & shared game/mc0/
+├── generated/pal/                # Generated base + 4 MWo3 overlay sources for all 4 PAL games
+├── include/dothack/
+│   └── imoq_hooks.h              # Parameterized CyberConnect2 engine hook configuration
+├── src/
+│   ├── overlay_linker.cpp        # Shared IMOQ hooks (Hor+ 3D, 4:3 HUD/minimaps, battle UI, IOP free)
+│   └── games/                    # Per-game hook tables (infection/mutation/outbreak/quarantine)
+├── tools/scripts/
+│   ├── build_pal_pipeline.py     # Parameterized IMOQ PAL extraction/analysis/recomp pipeline (--lang E|F|G|I|S)
+│   ├── find_pal_symbols.py       # Relocation-invariant MIPS SDK/engine symbol locator
+│   ├── import_ps2_save.py        # Community PS2 save importer (.psv/.psu/.max/.cbs/.sps/.xps -> PAL mc0)
+│   ├── hd_texture_catalog.py     # Cross-game HD texture pack audit, dedup, skeleton & manifest CLI
+│   └── pal_profiles/             # Per-game PAL JSON profiles (infection..quarantine)
+├── play_dothack.ps1              # Unified multi-game PowerShell launcher (-Game ... -Configure)
+├── play_{infection,mutation,outbreak,quarantine}.{ps1,bat}
 └── README.md
 ```
 
-Additional game-specific directories and generated-code targets can be added as the other IMOQ titles enter development.
-
 ## PS2Recomp
 
-This project currently uses **PS2Recomp** as its primary recompilation base.
-
-The repository carries the project-specific PS2Recomp work as a Git submodule.
-
-## Known Issues / Technical Debt
-
-The project is still early and contains intentionally temporary compatibility work.
-
-Current known issues include:
-
-- The main menu has not yet been reached.
-- Keyboard and gamepad input are not implemented.
-- Current PSS A/V synchronization may discard late video frames to maintain real-time sync.
+This project uses **PS2Recomp** (carried as a Git submodule under `extern/PS2Recomp`) with a hardware Vulkan GS backend, deterministic SPIR-V shaders, Win32 Vulkan-to-OpenGL interop, persistent pipeline cache, and XInput/raylib host integration.
 
 ## Roadmap
 
 ### Phase 1 — INFECTION Boot Foundation
 
-- [x] Generate and run the INFECTION recompilation target.
-- [x] Establish stable EE scheduling for the current boot path.
-- [x] Render the initial PS2 output.
-- [x] Play logo PSS sequences.
-- [x] Play the complete opening movie.
-- [x] Restore opening-movie audio.
-- [x] Stabilize movie streaming and buffering.
-- [x] Synchronize opening audio and video.
-- [x] Correct native 4:3 presentation.
+- [x] Generate and run the INFECTION recompilation target (base + overlays).
+- [x] Establish stable EE scheduling, IOP/SPU2 audio, and PSS movie A/V sync.
+- [x] Render accurate native 4:3 PS2 output.
 
-### Phase 2 — Reach Playable INFECTION
+### Phase 2 — Playable INFECTION
 
-- [ ] Reach the main menu.
-- [ ] Implement keyboard input.
-- [ ] Implement gamepad input.
-- [ ] Enter normal gameplay.
-- [ ] Validate core rendering during gameplay.
-- [ ] Validate game audio and sound effects.
-- [ ] Validate menus, fields, battles, events, and transitions.
-- [ ] Validate saving and loading.
+- [x] Reach the title screen, ALTIMIT Desktop apps, and full 3D gameplay.
+- [x] Implement keyboard, mouse-camera, and gamepad (+XInput rumble) input.
+- [x] Validate Mac Anu, Field, Combat, Skills, Dungeons, Cutscenes, and Memory Card save/load.
+- [ ] Complete full-campaign playthrough verification through final boss & post-game.
 
-### Phase 3 — Improve Runtime
+### Phase 3 — Modern Visual & UX Enhancements
 
-- [ ] Replace temporary compatibility shims with generalized behavior.
-- [ ] Improve IOP/RPC sound emulation.
-- [ ] Generalize movie playback.
-- [ ] Investigate full-frame/no-drop movie synchronization.
-- [ ] Reduce development-only tracing and diagnostics.
-- [ ] Establish reproducible game/media verification.
+- [x] Hardware Vulkan GS backend with 1x–4x internal scaling, 4x MSAA, 3D trilinear mipmaps, 16x anisotropic filtering, two-level texture & persistent descriptor caches, double-buffered zero-copy GL interop, CAS/CRT/Vibrant post-FX + IGN dithering, opt-in Depth- & HUD-Aware 60 FPS GPU motion-compensated 3D interpolation, and async HD texture dumping / 128 MiB LRU packs + catalog tool.
+- [x] True Hor+ widescreen (`16:10`, `16:9`, `21:9`, `Auto`) with aspect-correct 4:3 HUD, minimaps, edge-to-edge menu backdrops, full-width 3D VFX, and world-projected battle UI.
+- [x] 4-Tab `F2` in-game settings overlay (`States` visual thumbnail manager + interactive Controls Remapper, couch `PS`/`Select+R3` chord), Fast-Forward (`F4`/`` ` ``), Pause-on-Unfocus, `F12` timestamped PNG screenshots, HUD toasts, `F3` audio mute + volume/unfocus mixer, `-Configure` launcher picker, and persistent `settings.ini`.
+- [x] Native zero-SDK PlayStation DualShock 4 & DualSense (+Edge) USB/Bluetooth HID input + hot-plug reconnect + dual-motor rumble + lightbar status pulses alongside XInput, Modern KB+M preset (`--control-preset kbm`), and `[controls]` remapping.
+- [x] SPU2 4-point Gaussian interpolation, 16-bit AutoDMA `BVOL`/`MMIX` routing, smooth hardware volume sweeps, hardware `NON` noise generator & `PMON` pitch modulation, C1-continuous soft-knee limiting, and full 24 kHz 39-tap FIR + IIR/Comb/All-Pass SPU2 hardware reverb DSP (`SD_REV_MODE_SPACE`).
+- [x] Instant Save States (`F1` / `Shift+F1` / `Ctrl+1..5` + `F2 → States`) with LZ4-compressed `PS2RSTAT` containers, embedded `240×120` RGBA thumbnails, complete EE/IOP/SPU2/VU/GS/overlay state capture, and atomic `mc0` writes with a 5-copy rolling `.backups/` ring.
 
 ### Phase 4 — Complete IMOQ Support
 
-- [ ] Add MUTATION.
-- [ ] Add OUTBREAK.
-- [ ] Add QUARANTINE.
-- [ ] Validate shared runtime behavior across all four games.
-- [ ] Preserve inter-game save-data conversion and progression where practical.
-
-### Phase 5 — Optional Modern Enhancements
-
-- [ ] Configurable internal render scale.
-- [ ] HD rendering presets.
-- [ ] True widescreen mode.
-- [ ] Widescreen HUD / UI behavior.
-- [ ] Optional visual and presentation enhancements while retaining an accurate native mode.
+- [x] Generalize the PAL recompilation pipeline, CMake multi-target build, and parameterized CyberConnect2 hooks for all four titles.
+- [x] Bring `.hack//MUTATION` (`SLES-52467`), `.hack//OUTBREAK` (`SLES-52469`), and `.hack//QUARANTINE` (`SLES-52468`) to full native Windows feature parity with `.hack//INFECTION` (`SLES-52237`), including shared `mc0` inter-game save-data conversion (`CONVERT`).
+- [ ] Add US (`SLUS-20267` / `SLUS-20562` / `SLUS-20563` / `SLUS-20564`) region parity alongside PAL.
+- [ ] Complete full-campaign end-to-end playthrough verification across all four volumes.
 
 ## Game Files
 
