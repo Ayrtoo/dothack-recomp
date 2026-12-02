@@ -1,0 +1,68 @@
+[general]
+input = "build/pal_elfs/infection/ovl_toppage.elf"
+output = "generated/pal/ovl_toppage"
+single_file_output = false
+patch_syscalls = false
+patch_cop0 = true
+patch_cache = true
+stubs = []
+entry_points = [
+  "ovl_entry_00308980@0x00308980",
+  "sub_003089B0@0x003089B0",
+  "sub_003089E0@0x003089E0",
+  "sub_00308AC0@0x00308AC0",
+  "sub_00308C90@0x00308C90",
+  "sub_00308D80@0x00308D80",
+  "sub_00308EC0@0x00308EC0",
+  "sub_00308FF0@0x00308FF0",
+  "sub_00309070@0x00309070",
+  "sub_00309150@0x00309150",
+  "sub_003091E0@0x003091E0",
+  "sub_003091F0@0x003091F0",
+  "sub_00309260@0x00309260",
+  "sub_00309280@0x00309280",
+  "sub_00309520@0x00309520",
+  "sub_003096D0@0x003096D0",
+  "sub_00309890@0x00309890",
+  "sub_00309920@0x00309920",
+  "sub_00309A20@0x00309A20",
+  "sub_00309BF0@0x00309BF0",
+  "sub_00309D00@0x00309D00",
+  "sub_0030A0F0@0x0030A0F0",
+  "sub_0030A270@0x0030A270",
+  "sub_0030A3B0@0x0030A3B0",
+  "sub_0030A3F0@0x0030A3F0",
+  "sub_0030A4C0@0x0030A4C0",
+  "sub_0030A570@0x0030A570",
+  "sub_0030A6F0@0x0030A6F0",
+  "sub_0030ABD0@0x0030ABD0",
+  "sub_0030ACB0@0x0030ACB0",
+  "sub_0030AD50@0x0030AD50",
+  "sub_0030B290@0x0030B290",
+  "sub_0030B2A0@0x0030B2A0",
+  "sub_0030BB90@0x0030BB90",
+  "sub_0030BE00@0x0030BE00",
+  "sub_0030C250@0x0030C250",
+  "sub_0030C290@0x0030C290",
+  "sub_0030C380@0x0030C380",
+  "sub_0030C3D0@0x0030C3D0",
+  "sub_0030C520@0x0030C520",
+  "sub_0030C5A0@0x0030C5A0",
+  "sub_0030C5D0@0x0030C5D0",
+  "sub_0030C640@0x0030C640",
+  "sub_0030C7D0@0x0030C7D0",
+  "sub_0030C950@0x0030C950",
+  "sub_0030CA60@0x0030CA60",
+  "sub_0030CAE0@0x0030CAE0",
+  "sub_0030CB90@0x0030CB90",
+  "sub_0030CBA0@0x0030CBA0",
+  "sub_0030CBF0@0x0030CBF0",
+  "sub_0030CC10@0x0030CC10",
+  "sub_0030CC70@0x0030CC70",
+]
+skip = []
+
+[performance]
+critical = [
+]
+

@@ -1,0 +1,225 @@
+[general]
+input = "build/pal_elfs/outbreak/ovl_demo.elf"
+output = "generated/pal/outbreak/ovl_demo"
+single_file_output = false
+patch_syscalls = false
+patch_cop0 = true
+patch_cache = true
+stubs = []
+entry_points = [
+  "ovl_entry_003F3C80@0x003F3C80",
+  "sub_003F3CD0@0x003F3CD0",
+  "sub_003F3D00@0x003F3D00",
+  "sub_003F4030@0x003F4030",
+  "sub_003F4070@0x003F4070",
+  "sub_003F4080@0x003F4080",
+  "sub_003F4090@0x003F4090",
+  "sub_003F40A0@0x003F40A0",
+  "sub_003F40B0@0x003F40B0",
+  "sub_003F40C0@0x003F40C0",
+  "sub_003F40D0@0x003F40D0",
+  "sub_003F4110@0x003F4110",
+  "sub_003F4120@0x003F4120",
+  "sub_003F4130@0x003F4130",
+  "sub_003F4140@0x003F4140",
+  "sub_003F4160@0x003F4160",
+  "sub_003F41E0@0x003F41E0",
+  "sub_003F43C0@0x003F43C0",
+  "sub_003F4490@0x003F4490",
+  "sub_003F5130@0x003F5130",
+  "sub_003F5700@0x003F5700",
+  "sub_003F59A0@0x003F59A0",
+  "sub_003F5A10@0x003F5A10",
+  "sub_003F5A60@0x003F5A60",
+  "sub_003F5A70@0x003F5A70",
+  "sub_003F5A90@0x003F5A90",
+  "sub_003F5B80@0x003F5B80",
+  "sub_003F5B90@0x003F5B90",
+  "sub_003F5BA0@0x003F5BA0",
+  "sub_003F5BB0@0x003F5BB0",
+  "sub_003F5BC0@0x003F5BC0",
+  "sub_003F5BD0@0x003F5BD0",
+  "sub_003F5BE0@0x003F5BE0",
+  "sub_003F5C00@0x003F5C00",
+  "sub_003F5CD0@0x003F5CD0",
+  "sub_003F6200@0x003F6200",
+  "sub_003F63C0@0x003F63C0",
+  "sub_003F6410@0x003F6410",
+  "sub_003F6450@0x003F6450",
+  "sub_003F64C0@0x003F64C0",
+  "sub_003F67A0@0x003F67A0",
+  "sub_003F69C0@0x003F69C0",
+  "sub_003F6A70@0x003F6A70",
+  "sub_003F6AA0@0x003F6AA0",
+  "sub_003F6AF0@0x003F6AF0",
+  "sub_003F6CA0@0x003F6CA0",
+  "sub_003F6E10@0x003F6E10",
+  "sub_003F6FC0@0x003F6FC0",
+  "sub_003F71C0@0x003F71C0",
+  "sub_003F7570@0x003F7570",
+  "sub_003F75A0@0x003F75A0",
+  "sub_003F7620@0x003F7620",
+  "sub_003F7890@0x003F7890",
+  "sub_003F81C0@0x003F81C0",
+  "sub_003F8240@0x003F8240",
+  "sub_003F8B50@0x003F8B50",
+  "sub_003F8D00@0x003F8D00",
+  "sub_003F9450@0x003F9450",
+  "sub_003F9D50@0x003F9D50",
+  "sub_003F9E00@0x003F9E00",
+  "sub_003F9FC0@0x003F9FC0",
+  "sub_003FA000@0x003FA000",
+  "sub_003FA2B0@0x003FA2B0",
+  "sub_003FA2E0@0x003FA2E0",
+  "sub_003FA320@0x003FA320",
+  "sub_003FA370@0x003FA370",
+  "sub_003FA6B0@0x003FA6B0",
+  "sub_003FA7F0@0x003FA7F0",
+  "sub_003FA820@0x003FA820",
+  "sub_003FA900@0x003FA900",
+  "sub_003FA950@0x003FA950",
+  "sub_003FA970@0x003FA970",
+  "sub_003FAD60@0x003FAD60",
+  "sub_003FAF90@0x003FAF90",
+  "sub_003FAFE0@0x003FAFE0",
+  "sub_003FB030@0x003FB030",
+  "sub_003FB040@0x003FB040",
+  "sub_003FB160@0x003FB160",
+  "sub_003FB240@0x003FB240",
+  "sub_003FB3B0@0x003FB3B0",
+  "sub_003FB3E0@0x003FB3E0",
+  "sub_003FB3F0@0x003FB3F0",
+  "sub_003FB430@0x003FB430",
+  "sub_003FB4C0@0x003FB4C0",
+  "sub_003FB530@0x003FB530",
+  "sub_003FB580@0x003FB580",
+  "sub_003FB780@0x003FB780",
+  "sub_003FB7E0@0x003FB7E0",
+  "sub_003FB860@0x003FB860",
+  "sub_003FBA00@0x003FBA00",
+  "sub_003FBB10@0x003FBB10",
+  "sub_003FBE40@0x003FBE40",
+  "sub_003FBFB0@0x003FBFB0",
+  "sub_003FC2B0@0x003FC2B0",
+  "sub_003FC3D0@0x003FC3D0",
+  "sub_003FC540@0x003FC540",
+  "sub_003FC730@0x003FC730",
+  "sub_003FC890@0x003FC890",
+  "sub_003FC8C0@0x003FC8C0",
+  "sub_003FC8F0@0x003FC8F0",
+  "sub_003FC960@0x003FC960",
+  "sub_003FC970@0x003FC970",
+  "sub_003FCA20@0x003FCA20",
+  "sub_003FCA30@0x003FCA30",
+  "sub_003FCA40@0x003FCA40",
+  "sub_003FCBC0@0x003FCBC0",
+  "sub_003FCD20@0x003FCD20",
+  "sub_003FCDB0@0x003FCDB0",
+  "sub_003FCE20@0x003FCE20",
+  "sub_003FD090@0x003FD090",
+  "sub_003FD0A0@0x003FD0A0",
+  "sub_003FD0E0@0x003FD0E0",
+  "sub_003FD110@0x003FD110",
+  "sub_003FD140@0x003FD140",
+  "sub_003FD190@0x003FD190",
+  "sub_003FD300@0x003FD300",
+  "sub_003FD3E0@0x003FD3E0",
+  "sub_003FD420@0x003FD420",
+  "sub_003FD4A0@0x003FD4A0",
+  "sub_003FD550@0x003FD550",
+  "sub_003FD620@0x003FD620",
+  "sub_003FD6B0@0x003FD6B0",
+  "sub_003FD6D0@0x003FD6D0",
+  "sub_003FD8D0@0x003FD8D0",
+  "sub_003FD980@0x003FD980",
+  "sub_003FDB10@0x003FDB10",
+  "sub_003FDBB0@0x003FDBB0",
+  "ovl_ctor_003FE980@0x003FE980",
+  "ovl_ctor_003FEA30@0x003FEA30",
+]
+skip = []
+
+[mmio]
+"0x3fc314" = "0x1000b430"
+"0x3fa3b4" = "0x1000e010"
+"0x3fbf20" = "0x1000b000"
+"0x3fbb94" = "0x1000f590"
+"0x3fa39c" = "0x1000e000"
+"0x3fc348" = "0x1000f590"
+"0x3fa3a8" = "0x1000e000"
+"0x3fb9b0" = "0x1000f590"
+"0x3fbdfc" = "0x1000f590"
+"0x3fb9a0" = "0x1000f520"
+"0x3fb990" = "0x1000b430"
+"0x3fbdc4" = "0x1000f520"
+"0x3fb968" = "0x1000b420"
+"0x3fc578" = "0x10002020"
+"0x3fbde0" = "0x1000b400"
+"0x3fb9bc" = "0x1000b400"
+"0x3fb97c" = "0x1000b410"
+"0x3fc570" = "0x1000b410"
+"0x3fb9c4" = "0x1000f520"
+"0x3fbde8" = "0x1000f520"
+"0x3fc9a8" = "0x1000b400"
+"0x3fb9d8" = "0x1000f590"
+"0x3fbb5c" = "0x1000f520"
+"0x3fbbac" = "0x1000b410"
+"0x3fbb6c" = "0x1000f590"
+"0x3fbb78" = "0x1000b400"
+"0x3fc358" = "0x1000f520"
+"0x3fbb80" = "0x1000f520"
+"0x3fbf08" = "0x1000f520"
+"0x3fc36c" = "0x1000f590"
+"0x3fbba4" = "0x1000b400"
+"0x3fbdd4" = "0x1000f590"
+"0x3fc288" = "0x1000b000"
+"0x3fbe6c" = "0x1000f520"
+"0x3fbe7c" = "0x1000f590"
+"0x3fbe88" = "0x1000b400"
+"0x3fc2ec" = "0x10002010"
+"0x3fc2a4" = "0x1000f590"
+"0x3fbe90" = "0x1000f520"
+"0x3fbee4" = "0x10002010"
+"0x3fc290" = "0x1000f520"
+"0x3fbea4" = "0x1000f590"
+"0x3fc280" = "0x1000f590"
+"0x3fbeb4" = "0x1000b410"
+"0x3fbec0" = "0x1000b430"
+"0x3fbecc" = "0x1000b420"
+"0x3fbed8" = "0x1000b400"
+"0x3fc31c" = "0x1000b420"
+"0x3fbf58" = "0x1000b020"
+"0x3fbf18" = "0x1000f590"
+"0x3fc30c" = "0x1000b410"
+"0x3fbf28" = "0x1000f520"
+"0x3fbf7c" = "0x10002010"
+"0x3fc338" = "0x1000f520"
+"0x3fbf3c" = "0x1000f590"
+"0x3fbf4c" = "0x1000b010"
+"0x3fc350" = "0x1000b400"
+"0x3fbf64" = "0x1000b000"
+"0x3fbf70" = "0x10002020"
+"0x3fc24c" = "0x1000b010"
+"0x3fc258" = "0x1000b020"
+"0x3fc270" = "0x1000f520"
+"0x3fc2c4" = "0x10002010"
+"0x3fc2e0" = "0x10002000"
+"0x3fc380" = "0x10002010"
+"0x3fc98c" = "0x1000f520"
+"0x3fc99c" = "0x1000f590"
+"0x3fc9b0" = "0x1000f520"
+"0x3fc9c4" = "0x1000f590"
+"0x3fc9d4" = "0x1000b420"
+"0x3fc9dc" = "0x1000b410"
+"0x3fc9e4" = "0x1000b430"
+
+# Performance critical functions (may need manual optimization)
+[performance]
+critical = [
+  "sub_003F3CD0", # Contains heavy loops
+  "sub_003F4490", # Contains heavy loops
+  "sub_003F5CD0", # Uses SIMD instructions
+  "sub_003F7620", # Uses SIMD instructions
+  "sub_003F7890", # Uses SIMD instructions
+]
+

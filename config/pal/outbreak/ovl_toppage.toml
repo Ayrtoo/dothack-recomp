@@ -1,0 +1,71 @@
+[general]
+input = "build/pal_elfs/outbreak/ovl_toppage.elf"
+output = "generated/pal/outbreak/ovl_toppage"
+single_file_output = false
+patch_syscalls = false
+patch_cop0 = true
+patch_cache = true
+stubs = []
+entry_points = [
+  "ovl_entry_003F3C80@0x003F3C80",
+  "sub_003F3CB0@0x003F3CB0",
+  "sub_003F3CE0@0x003F3CE0",
+  "sub_003F3DC0@0x003F3DC0",
+  "sub_003F3F90@0x003F3F90",
+  "sub_003F4080@0x003F4080",
+  "sub_003F41C0@0x003F41C0",
+  "sub_003F42F0@0x003F42F0",
+  "sub_003F4370@0x003F4370",
+  "sub_003F4450@0x003F4450",
+  "sub_003F44E0@0x003F44E0",
+  "sub_003F44F0@0x003F44F0",
+  "sub_003F4560@0x003F4560",
+  "sub_003F4580@0x003F4580",
+  "sub_003F4820@0x003F4820",
+  "sub_003F49D0@0x003F49D0",
+  "sub_003F4B90@0x003F4B90",
+  "sub_003F4C20@0x003F4C20",
+  "sub_003F4D20@0x003F4D20",
+  "sub_003F4EF0@0x003F4EF0",
+  "sub_003F5000@0x003F5000",
+  "sub_003F53F0@0x003F53F0",
+  "sub_003F5570@0x003F5570",
+  "sub_003F56B0@0x003F56B0",
+  "sub_003F56F0@0x003F56F0",
+  "sub_003F57C0@0x003F57C0",
+  "sub_003F5870@0x003F5870",
+  "sub_003F59F0@0x003F59F0",
+  "sub_003F5ED0@0x003F5ED0",
+  "sub_003F5FB0@0x003F5FB0",
+  "sub_003F6050@0x003F6050",
+  "sub_003F65A0@0x003F65A0",
+  "sub_003F65B0@0x003F65B0",
+  "sub_003F6EA0@0x003F6EA0",
+  "sub_003F7110@0x003F7110",
+  "sub_003F7360@0x003F7360",
+  "sub_003F7560@0x003F7560",
+  "sub_003F75A0@0x003F75A0",
+  "sub_003F7690@0x003F7690",
+  "sub_003F76E0@0x003F76E0",
+  "sub_003F7830@0x003F7830",
+  "sub_003F78B0@0x003F78B0",
+  "sub_003F78E0@0x003F78E0",
+  "sub_003F7950@0x003F7950",
+  "sub_003F7AE0@0x003F7AE0",
+  "sub_003F7C60@0x003F7C60",
+  "sub_003F7D70@0x003F7D70",
+  "sub_003F7DF0@0x003F7DF0",
+  "sub_003F7EA0@0x003F7EA0",
+  "sub_003F7EB0@0x003F7EB0",
+  "sub_003F7F00@0x003F7F00",
+  "sub_003F7F20@0x003F7F20",
+  "sub_003F7F80@0x003F7F80",
+]
+skip = []
+
+[performance]
+critical = [
+  "sub_003F6050", # Uses SIMD instructions
+  "sub_003F65B0", # Uses SIMD instructions
+]
+
