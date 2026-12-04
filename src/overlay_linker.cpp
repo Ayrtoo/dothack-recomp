@@ -308,6 +308,8 @@ namespace
         float origW = 0.0f;
         float origCenterX = 0.0f;
         float origScaleX = 1.0f;
+        float origOffsetX = 0.0f;
+        bool restoreOffsetX = false;
     };
 
     thread_local PendingSubViewViewport g_pendingSubViewViewports[8] = {};
@@ -319,9 +321,13 @@ namespace
         uint32_t expectedRa = 0u;
         uint32_t entrySp = 0u;
         float origScaleX = 1.0f;
+        float origOffsetX = 0.0f;
     };
 
     thread_local PendingSubViewOffset g_pendingSubViewOffsets[8] = {};
+
+    constexpr uint32_t kViewOffsetRotAngle = 0x26Cu;
+    constexpr uint32_t kViewOffsetOffsetX = 0x270u;
 
     float readDothackVirtualWidth(const uint8_t *rdram)
     {
@@ -373,6 +379,10 @@ namespace
                     }
                     if (slotIdx >= 0)
                     {
+                        float origOffsetX = 0.0f;
+                        const bool hasOffsetX =
+                            readGuestF32Safe(rdram, viewAddr + kViewOffsetOffsetX, origOffsetX) &&
+                            std::isfinite(origOffsetX) && origOffsetX != 0.0f;
                         g_pendingSubViewViewports[slotIdx] = PendingSubViewViewport{
                             true,
                             viewAddr,
@@ -381,7 +391,11 @@ namespace
                             origX,
                             origW,
                             origCenterX,
-                            origScaleX};
+                            origScaleX,
+                            origOffsetX,
+                            hasOffsetX};
+                        if (hasOffsetX)
+                            writeGuestF32Safe(rdram, viewAddr + kViewOffsetOffsetX, origOffsetX * wScale);
                         const float halfW = 0.5f * virtualW;
                         ctx->f[12] = halfW + (origX - halfW) * wScale;
                         ctx->f[14] = origW * wScale;
@@ -407,6 +421,8 @@ namespace
                     writeGuestF32Safe(rdram, slot.viewAddr + g_cfg.viewOffsetW, slot.origW);
                     writeGuestF32Safe(rdram, slot.viewAddr + g_cfg.viewOffsetCenterX, slot.origCenterX);
                     writeGuestF32Safe(rdram, slot.viewAddr + g_cfg.viewOffsetScaleX, slot.origScaleX);
+                    if (slot.restoreOffsetX)
+                        writeGuestF32Safe(rdram, slot.viewAddr + kViewOffsetOffsetX, slot.origOffsetX);
                     slot.active = false;
                     break;
                 }
@@ -415,7 +431,8 @@ namespace
     }
 
     // Companion hook for ccView::SetOffset on aspect-corrected sub-views:
-    // ensures any direct scroll/offset update preserves wScale on both M[0][0] and offsetX.
+    // ensures any direct scroll/offset update preserves wScale on both M[0][0] and offsetX,
+    // while restoring unscaled scaleX/offsetX metadata so later live aspect switches re-bake cleanly.
     void hookDothackViewSetOffset(uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime)
     {
         if (!g_cfg.origViewSetOffset)
@@ -430,10 +447,11 @@ namespace
                 const float virtualW = readDothackVirtualWidth(rdram);
                 float viewW = virtualW;
                 float origScaleX = 1.0f;
+                const float origOffsetX = ctx->f[12];
                 if (viewAddr != 0u &&
                     readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetW, viewW) &&
                     readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetScaleX, origScaleX) &&
-                    std::isfinite(viewW) && std::isfinite(origScaleX) &&
+                    std::isfinite(viewW) && std::isfinite(origScaleX) && std::isfinite(origOffsetX) &&
                     viewW > 4.0f && viewW < (virtualW - 4.0f))
                 {
                     int slotIdx = -1;
@@ -450,9 +468,9 @@ namespace
                     if (slotIdx >= 0)
                     {
                         g_pendingSubViewOffsets[slotIdx] = PendingSubViewOffset{
-                            true, viewAddr, getRegU32(ctx, 31), getRegU32(ctx, 29), origScaleX};
+                            true, viewAddr, getRegU32(ctx, 31), getRegU32(ctx, 29), origScaleX, origOffsetX};
                         writeGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetScaleX, origScaleX * wScale);
-                        ctx->f[12] *= wScale;
+                        ctx->f[12] = origOffsetX * wScale;
                     }
                 }
             }
@@ -470,11 +488,100 @@ namespace
                 if (slot.active && curPc == slot.expectedRa && curSp == slot.entrySp)
                 {
                     writeGuestF32Safe(rdram, slot.viewAddr + g_cfg.viewOffsetScaleX, slot.origScaleX);
+                    writeGuestF32Safe(rdram, slot.viewAddr + kViewOffsetOffsetX, slot.origOffsetX);
                     slot.active = false;
                     break;
                 }
             }
         }
+    }
+
+    // Dynamically re-bake sub-viewport ccViews (minimap, Field Overall Map, Desktop sub-windows)
+    // whenever the active display aspect ratio or HUD aspect mode differs from the scale baked into
+    // layerScreenMatrix M[0][0] (e.g. after live F2/F7 aspect switches or loading a savestate
+    // recorded at a different aspect ratio).
+    void resyncSubViewViewportIfStale(uint8_t *rdram,
+                                      R5900Context *ctx,
+                                      PS2Runtime *runtime,
+                                      uint32_t viewAddr,
+                                      float virtualW,
+                                      bool hudCorrect,
+                                      float wScale)
+    {
+        static thread_local bool s_inResync = false;
+        if (s_inResync || !rdram || !ctx || !runtime || viewAddr == 0u ||
+            !g_cfg.origViewSetViewport || g_cfg.viewSetViewportAddr == 0u)
+            return;
+
+        float origScaleX = 0.0f, origScaleY = 0.0f;
+        float origCenterX = 0.0f, origCenterY = 0.0f;
+        float origX = 0.0f, origY = 0.0f, origW = 0.0f, origH = 0.0f;
+        float bakedM00 = 0.0f;
+        float rotAngle = 0.0f;
+        if (!readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetScaleX, origScaleX) ||
+            !readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetScaleX + 4u, origScaleY) ||
+            !readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetCenterX, origCenterX) ||
+            !readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetCenterX + 4u, origCenterY) ||
+            !readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetX, origX) ||
+            !readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetX + 4u, origY) ||
+            !readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetW, origW) ||
+            !readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetW + 4u, origH) ||
+            !readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetLayerM00, bakedM00) ||
+            !readGuestF32Safe(rdram, viewAddr + kViewOffsetRotAngle, rotAngle))
+            return;
+
+        if (!std::isfinite(origScaleX) || !std::isfinite(origScaleY) ||
+            !std::isfinite(origCenterX) || !std::isfinite(origCenterY) ||
+            !std::isfinite(origX) || !std::isfinite(origY) ||
+            !std::isfinite(origW) || !std::isfinite(origH) ||
+            !std::isfinite(bakedM00) || !std::isfinite(rotAngle) ||
+            std::fabs(origScaleX) < 1e-4f || origW <= 4.0f || std::fabs(rotAngle) > 1e-4f)
+            return;
+
+        float fbW = virtualW;
+        const uint32_t gp = getRegU32(ctx, 28);
+        uint32_t sysPtr = 0u;
+        if (readGuestU32Safe(rdram, gp + static_cast<uint32_t>(g_cfg.spriteLayerGpOffset + 8), sysPtr) &&
+            sysPtr != 0u)
+        {
+            const uint32_t phys = (sysPtr + 0xCu) & PS2_RAM_MASK;
+            if (phys + 2u <= PS2_RAM_SIZE)
+            {
+                uint16_t rawFbW = 0u;
+                std::memcpy(&rawFbW, rdram + phys, 2u);
+                if (rawFbW >= 64u && rawFbW <= 4096u)
+                    fbW = static_cast<float>(rawFbW);
+            }
+        }
+
+        const float desiredScale = (hudCorrect && wScale > 0.1f && wScale < 0.999f) ? wScale : 1.0f;
+        const float expectedM00 = (fbW * 16.0f / virtualW) * origScaleX * desiredScale;
+        if (std::fabs(bakedM00 - expectedM00) <= 0.05f)
+            return;
+
+        const uint32_t curSp = getRegU32(ctx, 29);
+        if (curSp < 0x1000u)
+            return;
+        const uint32_t callSp = (curSp - 0x100u) & ~0xFu;
+
+        s_inResync = true;
+        R5900Context callCtx = *ctx;
+        callCtx.pc = g_cfg.viewSetViewportAddr;
+        callCtx.in_delay_slot = false;
+        callCtx.branch_pc = 0u;
+        callCtx.r[4] = _mm_set_epi32(0, 0, 0, static_cast<int32_t>(viewAddr));
+        callCtx.r[29] = _mm_set_epi32(0, 0, 0, static_cast<int32_t>(callSp));
+        callCtx.r[31] = _mm_set_epi32(0, 0, 0, static_cast<int32_t>(0xFFFFFFFCu));
+        callCtx.f[12] = origX;
+        callCtx.f[13] = origY;
+        callCtx.f[14] = origW;
+        callCtx.f[15] = origH;
+        callCtx.f[16] = origCenterX;
+        callCtx.f[17] = origCenterY;
+        callCtx.f[18] = origScaleX;
+        callCtx.f[19] = origScaleY;
+        hookDothackViewSetViewport(rdram, &callCtx, runtime);
+        s_inResync = false;
     }
 
     // Aspect-correct 2D HUD / portraits / fonts / menus in 16:9 & 21:9:
@@ -486,14 +593,14 @@ namespace
         if (!g_cfg.origSpriteMakePacket)
             return;
 
-        const float wScale = runtime ? runtime->widescreenHorizontalScale() : 1.0f;
-        const bool hudCorrect = runtime ? runtime->hudAspectCorrection() : true;
-        if (!hudCorrect || wScale >= 0.999f || wScale <= 0.1f || !rdram || !ctx)
+        if (!rdram || !ctx)
         {
             g_cfg.origSpriteMakePacket(rdram, ctx, runtime);
             return;
         }
 
+        const float wScale = runtime ? runtime->widescreenHorizontalScale() : 1.0f;
+        const bool hudCorrect = runtime ? runtime->hudAspectCorrection() : true;
         const bool freshEntry = (ctx->pc == g_cfg.spriteMakePacketAddr);
         const uint32_t spriteAddr = freshEntry ? getRegU32(ctx, 4)
                                                : getRegU32(ctx, static_cast<int>(g_cfg.spriteRegResumed));
@@ -523,11 +630,22 @@ namespace
 
         const float virtualW = readDothackVirtualWidth(rdram);
 
-        // Sub-viewport ccViews (minimap, Desktop scrolled sub-windows, etc.) already have their
-        // GS SCISSOR and layerScreenMatrix aspect-corrected by hookDothackViewSetViewport.
+        // Sub-viewport ccViews (minimap, Field Overall Map, Desktop scrolled sub-windows, etc.)
+        // have their GS SCISSOR and layerScreenMatrix baked by hookDothackViewSetViewport.
+        // Re-sync them dynamically whenever aspect or HUD aspect changed since they were created.
         float viewW = virtualW;
         if (readGuestF32Safe(rdram, viewAddr + g_cfg.viewOffsetW, viewW) &&
             std::isfinite(viewW) && viewW > 4.0f && viewW < (virtualW - 4.0f))
+        {
+            if (freshEntry)
+            {
+                resyncSubViewViewportIfStale(rdram, ctx, runtime, viewAddr, virtualW, hudCorrect, wScale);
+            }
+            g_cfg.origSpriteMakePacket(rdram, ctx, runtime);
+            return;
+        }
+
+        if (!hudCorrect || wScale >= 0.999f || wScale <= 0.1f)
         {
             g_cfg.origSpriteMakePacket(rdram, ctx, runtime);
             return;

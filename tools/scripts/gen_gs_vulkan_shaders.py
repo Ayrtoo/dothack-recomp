@@ -97,6 +97,7 @@ SC_PUSH_CONSTANT = 9
 
 DEC_BLOCK = 2
 DEC_BUILTIN = 11
+DEC_CENTROID = 16
 DEC_LOCATION = 30
 DEC_INDEX = 32
 DEC_BINDING = 33
@@ -466,8 +467,11 @@ def build_frag_shader() -> list[int]:
     in_fog = b.g_var(SC_INPUT, ft)
     in_frag_coord = b.g_var(SC_INPUT, v4)
     b.decorate(in_col, DEC_LOCATION, 0)
+    b.decorate(in_col, DEC_CENTROID)
     b.decorate(in_stq, DEC_LOCATION, 1)
+    b.decorate(in_stq, DEC_CENTROID)
     b.decorate(in_fog, DEC_LOCATION, 2)
+    b.decorate(in_fog, DEC_CENTROID)
     b.decorate(in_frag_coord, DEC_BUILTIN, BUILTIN_FRAG_COORD)
 
     out_col = b.g_var(SC_OUTPUT, v4)
@@ -1110,7 +1114,9 @@ def build_flow_guide_hud_frag_shader() -> list[int]:
     in_col = b.g_var(SC_INPUT, v4)
     in_stq = b.g_var(SC_INPUT, v3)
     b.decorate(in_col, DEC_LOCATION, 0)
+    b.decorate(in_col, DEC_CENTROID)
     b.decorate(in_stq, DEC_LOCATION, 1)
+    b.decorate(in_stq, DEC_CENTROID)
 
     out_col = b.g_var(SC_OUTPUT, v4)
     b.decorate(out_col, DEC_LOCATION, 0)

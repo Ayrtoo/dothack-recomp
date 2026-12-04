@@ -217,7 +217,7 @@ if ($Configure) {
             aniso = '16'
             filter = 'sharp'
             fps = '60'
-            vsync = '0'
+            vsync = '1'
             vsync_hz = '60'
             fullscreen = '0'
             volume = '100'
