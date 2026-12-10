@@ -20,6 +20,9 @@ if(
     AND CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|amd64|AMD64"
 )
     add_compile_options(-msse4.1)
+elseif(MSVC)
+    add_compile_options("/d1trimfile:${CMAKE_CURRENT_SOURCE_DIR}")
+    add_link_options("/PDBALTPATH:%_PDB%")
 endif()
 
 # Build runtime only for the main application tree

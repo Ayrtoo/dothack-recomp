@@ -572,10 +572,16 @@ def write_curated_toml(analyzer_toml_path: Path, out_toml_path: Path,
             extra_sections = lines[i:]
             break
 
+    def _repo_rel_posix(p: Path) -> str:
+        try:
+            return p.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            return p.as_posix()
+
     toml_lines = [
         "[general]",
-        f'input = "{input_elf.as_posix()}"',
-        f'output = "{output_dir.as_posix()}"',
+        f'input = "{_repo_rel_posix(input_elf)}"',
+        f'output = "{_repo_rel_posix(output_dir)}"',
         "single_file_output = false",
         "patch_syscalls = false",
         "patch_cop0 = true",
