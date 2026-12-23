@@ -239,7 +239,7 @@ The all-in-one Windows zip also has a small front program. It unpacks a PAL disc
 
 | Option | Description |
 |---|---|
-| `--prepare` | Unpack the given discs into `<data>\game\<game>`, without a window, printing `progress <0-1> <text>` lines. Files that are already unpacked are kept. |
+| `--prepare` | Unpack the given discs into `<data>\game\<game>`, without a window, printing `progress <0-1> <text>` lines. Files that are already unpacked are kept. Without a disc, it only checks the games unpacked before: exit code 0 if there is at least one and all are up to date, otherwise 1. |
 | `--infection=`, `--mutation=`, `--outbreak=`, `--quarantine=` | The `.iso` for each game. Only the European (PAL) discs work; other discs are refused. |
 | `--play=<game>` | Start `infection`, `mutation`, `outbreak`, or `quarantine` from the unpacked files. All other options go to the game. |
 | `--data <dir>` | Folder for the unpacked games, `mc0`, settings, save states, screenshots, and cache. Defaults to `RECOMPLAUNCHER_DATA`. |

@@ -4,6 +4,7 @@
 //       Unpacks a PAL disc image into <dir>\game\infection, without a window, printing
 //       "progress <0-1> <text>" lines. --mutation=, --outbreak= and --quarantine= do the same
 //       for the other games.
+//       Without a disc it only checks that the games unpacked before are up to date.
 //   dothack-recomp.exe --play=infection [--data <dir>] [options]
 //       Starts that game from the unpacked files. Other options go to the game as they are.
 //
@@ -359,13 +360,37 @@ namespace
         throw std::runtime_error("The unpacked files are in use by another program. Try again.");
     }
 
+    // Without a disc there is nothing to unpack: it only tells whether the games that were unpacked
+    // before are still up to date, so a new release doesn't need the player's discs again.
+    int checkUnpacked(const fs::path &dataDir)
+    {
+        bool found = false;
+        for (const Game &game : kGames)
+        {
+            std::error_code ec;
+            if (!fs::exists(gameDir(dataDir, game), ec))
+                continue;
+            found = true;
+            if (!isUnpacked(dataDir, game))
+            {
+                say(std::string("The files of ") + game.title + " have to be unpacked again. Choose your disc image (.iso).");
+                return kExitFailed;
+            }
+        }
+        if (!found)
+        {
+            say("No game is unpacked yet. Pass --infection=, --mutation=, --outbreak= or --quarantine= with your .iso.");
+            return kExitFailed;
+        }
+        progress(1.0, "Already unpacked");
+        return 0;
+    }
+
     int prepare(const fs::path &dataDir, const std::vector<std::pair<const Game *, fs::path>> &discs)
     {
         if (discs.empty())
-        {
-            say("No disc image was given. Pass --infection=, --mutation=, --outbreak= or --quarantine= with your .iso.");
-            return kExitFailed;
-        }
+            return checkUnpacked(dataDir);
+
         const Game *current = nullptr;
         bool unpackedNow = false;
         try
