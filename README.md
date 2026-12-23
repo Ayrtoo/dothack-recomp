@@ -12,6 +12,8 @@
 
 *Preserving the original PlayStation 2 experience while building a path toward native execution on modern systems.*
 
+<a href="https://recomplauncher.com/game/dothack-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 </div>
 
 ---
