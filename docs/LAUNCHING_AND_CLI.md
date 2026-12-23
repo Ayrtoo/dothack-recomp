@@ -1,6 +1,3 @@
-| `RECOMPLAUNCHER_DATA` | Directory path | Keep `settings.ini`, save states, screenshots, and the pipeline cache in this folder (see [File Locations](#file-locations-on-windows)). |
-
-When `RECOMPLAUNCHER_DATA` is set (RecompLauncher does this), all of these move into that one folder: `settings.ini`, `savestates\`, `screenshots\` and `cache\vk_pipeline_cache.bin`. `DOTHACK_SETTINGS_PATH` and `DOTHACK_SAVESTATE_DIR` still win over it. The memory card follows `--mc0`, which `dothack-recomp.exe` sets to `mc0\` in the same folder.
 # Launching & CLI Reference — `.hack//IMOQ` Quadrilogy (PAL)
 
 This document covers all ways to launch, configure, control, customize, share Memory Card saves across, and build the native Windows static recompilations of the complete **`.hack//IMOQ` PAL quadrilogy**:
@@ -442,6 +439,8 @@ CLI flags always win for the current session. Changing a setting interactively v
 | Shared Memory Card 0 | `game\mc0\BESLES-52{237,467,469,468}DOTHACK\` | Shared PS2 `mc0:` save slots (`dhdata01`..`dhdata12`) for all 4 volumes + `CONVERT` carryover. |
 | Game ELFs & Disc Data | `game\{infection,mutation,outbreak,quarantine}-pal\HACK.0{1..4}E` & `game\<game>-pal.iso` | User-provided legally dumped PAL disc images and extracted disc trees. |
 
+When `RECOMPLAUNCHER_DATA` is set (RecompLauncher does this), all of these move into that one folder: `settings.ini`, `savestates\`, `screenshots\` and `cache\vk_pipeline_cache.bin`. `DOTHACK_SETTINGS_PATH` and `DOTHACK_SAVESTATE_DIR` still win over it. The memory card follows `--mc0`, which `dothack-recomp.exe` sets to `mc0\` in the same folder.
+
 ### Example `settings.ini`
 
 ```ini
@@ -530,6 +529,7 @@ deadzone=0.12
 | `DOTHACK_MOUSE_SENSITIVITY` | `0.1`..`5.0` | `--mouse-sensitivity` |
 | `DOTHACK_MOUSE_INVERT_Y` | `0` / `1` | `--mouse-invert-y` / `--no-mouse-invert-y` |
 | `DOTHACK_SETTINGS_PATH` | File path | Override location of `settings.ini`. |
+| `RECOMPLAUNCHER_DATA` | Directory path | Keep `settings.ini`, save states, screenshots, and the pipeline cache in this folder (see [File Locations](#file-locations-on-windows)). |
 | `DOTHACK_NO_SAVE_SETTINGS` | `0` / `1` | `--no-save-settings` |
 | `DOTHACK_MC0_DIR` | Directory path | `--mc0` |
 | `DOTHACK_ISO_PATH` | File path | `--iso` |
