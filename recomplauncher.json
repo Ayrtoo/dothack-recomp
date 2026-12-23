@@ -3,6 +3,7 @@
   "format": 1,
   "name": ".hack//Recompilation",
   "repo": "Ayrtoo/dothack-recomp",
+  "system": { "windows": { "version": "10" } },
   "inputs": [
     {
       "id": "infection",
@@ -46,7 +47,8 @@
       "--outbreak={input:outbreak}",
       "--quarantine={input:quarantine}"
     ],
-    "label": "Game files from your disc"
+    "label": "Game files from your disc",
+    "keeps_copy": true
   },
   "start": { "program": ["dothack-recomp.exe"] },
   "games": [
@@ -165,6 +167,7 @@
     }
   ],
   "folders": {
+    "game": [{ "path": "{data}/game" }],
     "saves": [{ "path": "{data}/mc0" }],
     "savestates": [{ "path": "{data}/savestates" }],
     "screenshots": [{ "path": "{data}/screenshots" }]
