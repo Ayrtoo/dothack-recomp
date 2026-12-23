@@ -1,3 +1,6 @@
+| `RECOMPLAUNCHER_DATA` | Directory path | Keep `settings.ini`, save states, screenshots, and the pipeline cache in this folder (see [File Locations](#file-locations-on-windows)). |
+
+When `RECOMPLAUNCHER_DATA` is set (RecompLauncher does this), all of these move into that one folder: `settings.ini`, `savestates\`, `screenshots\` and `cache\vk_pipeline_cache.bin`. `DOTHACK_SETTINGS_PATH` and `DOTHACK_SAVESTATE_DIR` still win over it. The memory card follows `--mc0`, which `dothack-recomp.exe` sets to `mc0\` in the same folder.
 # Launching & CLI Reference — `.hack//IMOQ` Quadrilogy (PAL)
 
 This document covers all ways to launch, configure, control, customize, share Memory Card saves across, and build the native Windows static recompilations of the complete **`.hack//IMOQ` PAL quadrilogy**:
@@ -227,6 +230,24 @@ The SPU2 audio engine runs 4-point Gaussian interpolation, 16-bit AutoDMA `BVOL`
 | `--no-save-settings` | — | Off | Prevent interactive changes in `F2`/hotkeys from writing to `settings.ini`. |
 | `--mc0 <dir>` | Directory path | Auto (`game\mc0` if present, else `<elfDir>\mc0`) | Override the Virtual Memory Card 0 directory used for `mc0:` saves and IMOQ `CONVERT` detection. |
 | `--iso <path>` | File path | Auto (`<elfParent>\<elfDirName>.iso`) | Explicitly specify the PS2 disc ISO path for CD/DVD streaming. |
+
+### One Program for All Four Games (`dothack-recomp.exe`)
+
+The all-in-one Windows zip also has a small front program. It unpacks a PAL disc image (`.iso`) and starts the matching game program:
+
+```powershell
+.\dothack-recomp.exe --prepare --infection=C:\discs\infection.iso --data C:\dothack-data
+.\dothack-recomp.exe --play=infection --data C:\dothack-data --fullscreen
+```
+
+| Option | Description |
+|---|---|
+| `--prepare` | Unpack the given discs into `<data>\game\<game>`, without a window, printing `progress <0-1> <text>` lines. Files that are already unpacked are kept. |
+| `--infection=`, `--mutation=`, `--outbreak=`, `--quarantine=` | The `.iso` for each game. Only the European (PAL) discs work; other discs are refused. |
+| `--play=<game>` | Start `infection`, `mutation`, `outbreak`, or `quarantine` from the unpacked files. All other options go to the game. |
+| `--data <dir>` | Folder for the unpacked games, `mc0`, settings, save states, screenshots, and cache. Defaults to `RECOMPLAUNCHER_DATA`. |
+
+It is a Windows program, so it prints nothing in an open console unless its output is piped (`| Out-Host`). The four game programs work without it, exactly as described above.
 
 ---
 
