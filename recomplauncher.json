@@ -52,10 +52,10 @@
   },
   "start": { "program": ["dothack-recomp.exe"] },
   "games": [
-    { "id": "infection", "name": ".hack//INFECTION", "console": "ps2", "args": ["--play=infection"], "inputs": ["infection"] },
-    { "id": "mutation", "name": ".hack//MUTATION", "console": "ps2", "args": ["--play=mutation"], "inputs": ["mutation"] },
-    { "id": "outbreak", "name": ".hack//OUTBREAK", "console": "ps2", "args": ["--play=outbreak"], "inputs": ["outbreak"] },
-    { "id": "quarantine", "name": ".hack//QUARANTINE", "console": "ps2", "args": ["--play=quarantine"], "inputs": ["quarantine"] }
+    { "id": "infection", "name": ".hack//INFECTION", "console": "ps2", "args": ["--play=infection"], "inputs": ["infection"], "opens": "game" },
+    { "id": "mutation", "name": ".hack//MUTATION", "console": "ps2", "args": ["--play=mutation"], "inputs": ["mutation"], "opens": "game" },
+    { "id": "outbreak", "name": ".hack//OUTBREAK", "console": "ps2", "args": ["--play=outbreak"], "inputs": ["outbreak"], "opens": "game" },
+    { "id": "quarantine", "name": ".hack//QUARANTINE", "console": "ps2", "args": ["--play=quarantine"], "inputs": ["quarantine"], "opens": "game" }
   ],
   "saves": ["{data}/mc0", "{data}/mc1"],
   "config": [{ "id": "main", "format": "ini", "file": [{ "path": "{data}/settings.ini" }] }],
