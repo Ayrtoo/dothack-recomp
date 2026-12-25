@@ -1,0 +1,182 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": ".hack//Recompilation",
+  "repo": "Ayrtoo/dothack-recomp",
+  "system": { "windows": { "version": "10" } },
+  "inputs": [
+    {
+      "id": "infection",
+      "label": "Your .hack//INFECTION disc image (.iso), European (PAL) release, SLES-52237",
+      "help": "The US and Japanese releases don't work.",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "check": { "ids": ["SLES-52237"] },
+      "dumps": [{ "name": "Europe", "size": 2960130048, "crc32": "7583ed63" }]
+    },
+    {
+      "id": "mutation",
+      "label": "Your .hack//MUTATION disc image (.iso), European (PAL) release, SLES-52467",
+      "help": "The US and Japanese releases don't work.",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "check": { "ids": ["SLES-52467"] },
+      "dumps": [{ "name": "Europe", "size": 3309305856, "crc32": "740c91ea" }]
+    },
+    {
+      "id": "outbreak",
+      "label": "Your .hack//OUTBREAK disc image (.iso), European (PAL) release, SLES-52469",
+      "help": "The US and Japanese releases don't work.",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "check": { "ids": ["SLES-52469"] },
+      "dumps": [{ "name": "Europe", "size": 3924623360, "crc32": "34d9f0e2" }]
+    },
+    {
+      "id": "quarantine",
+      "label": "Your .hack//QUARANTINE disc image (.iso), European (PAL) release, SLES-52468",
+      "help": "The US and Japanese releases don't work.",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "check": { "ids": ["SLES-52468"] },
+      "dumps": [{ "name": "Europe", "size": 4512612352, "crc32": "f2025b78" }]
+    }
+  ],
+  "prepare": {
+    "program": ["dothack-recomp.exe"],
+    "args": [
+      "--prepare",
+      "--infection={input:infection}",
+      "--mutation={input:mutation}",
+      "--outbreak={input:outbreak}",
+      "--quarantine={input:quarantine}"
+    ],
+    "label": "Game files from your disc",
+    "keeps_copy": true
+  },
+  "start": { "program": ["dothack-recomp.exe"] },
+  "games": [
+    { "id": "infection", "name": ".hack//INFECTION", "console": "ps2", "args": ["--play=infection"], "inputs": ["infection"], "opens": "game" },
+    { "id": "mutation", "name": ".hack//MUTATION", "console": "ps2", "args": ["--play=mutation"], "inputs": ["mutation"], "opens": "game" },
+    { "id": "outbreak", "name": ".hack//OUTBREAK", "console": "ps2", "args": ["--play=outbreak"], "inputs": ["outbreak"], "opens": "game" },
+    { "id": "quarantine", "name": ".hack//QUARANTINE", "console": "ps2", "args": ["--play=quarantine"], "inputs": ["quarantine"], "opens": "game" }
+  ],
+  "saves": ["{data}/mc0", "{data}/mc1"],
+  "config": [{ "id": "main", "format": "ini", "file": [{ "path": "{data}/settings.ini" }] }],
+  "settings": [
+    {
+      "id": "fullscreen", "label": "Display Mode", "group": "Display",
+      "choices": [
+        { "label": "Window", "set": { "display/fullscreen": "0" } },
+        { "label": "Fullscreen", "set": { "display/fullscreen": "1" } }
+      ],
+      "defaults": { "display/fullscreen": "0" }
+    },
+    {
+      "id": "aspect", "label": "Aspect Ratio", "group": "Display",
+      "help": "4:3 is the original picture. Menus and portraits stay 4:3 in widescreen.",
+      "choices": [
+        { "label": "4:3", "set": { "display/aspect": "4:3" } },
+        { "label": "16:10", "set": { "display/aspect": "16:10" } },
+        { "label": "16:9", "set": { "display/aspect": "16:9" } },
+        { "label": "21:9", "set": { "display/aspect": "21:9" } },
+        { "label": "Fit the screen", "set": { "display/aspect": "auto" } }
+      ],
+      "defaults": { "display/aspect": "4:3" }
+    },
+    {
+      "id": "scale", "label": "Render Scale", "group": "Display",
+      "help": "Higher is sharper and needs a faster graphics card.",
+      "choices": [
+        { "label": "1x (original)", "set": { "display/gs_scale": "1" } },
+        { "label": "2x", "set": { "display/gs_scale": "2" } },
+        { "label": "3x", "set": { "display/gs_scale": "3" } },
+        { "label": "4x", "set": { "display/gs_scale": "4" } }
+      ],
+      "defaults": { "display/gs_scale": "2" }
+    },
+    {
+      "id": "msaa", "label": "Anti-Aliasing", "group": "Display",
+      "choices": [
+        { "label": "Off", "set": { "display/msaa": "1" } },
+        { "label": "2x", "set": { "display/msaa": "2" } },
+        { "label": "4x", "set": { "display/msaa": "4" } }
+      ],
+      "defaults": { "display/msaa": "4" }
+    },
+    {
+      "id": "vsync", "label": "VSync", "group": "Display",
+      "choices": [
+        { "label": "On", "set": { "display/vsync": "1" } },
+        { "label": "Off", "set": { "display/vsync": "0" } }
+      ],
+      "defaults": { "display/vsync": "1" }
+    },
+    {
+      "id": "interp", "label": "60 FPS Frame Interpolation", "group": "Display",
+      "help": "Smooths the 30 FPS 3D scenes. The game's speed doesn't change.",
+      "choices": [
+        { "label": "Off", "set": { "display/frame_interp": "off" } },
+        { "label": "60 FPS", "set": { "display/frame_interp": "60" } },
+        { "label": "Match the monitor", "set": { "display/frame_interp": "auto" } }
+      ],
+      "defaults": { "display/frame_interp": "off" }
+    },
+    {
+      "id": "filter", "label": "Screen Filter", "group": "Display", "advanced": true,
+      "choices": [
+        { "label": "Sharp", "set": { "display/filter": "sharp" } },
+        { "label": "Smooth", "set": { "display/filter": "bilinear" } },
+        { "label": "Pixelated", "set": { "display/filter": "nearest" } }
+      ],
+      "defaults": { "display/filter": "sharp" }
+    },
+    {
+      "id": "postfx", "label": "Picture Effect", "group": "Display", "advanced": true,
+      "choices": [
+        { "label": "Off", "set": { "display/post_fx": "off" } },
+        { "label": "CRT", "set": { "display/post_fx": "crt" } },
+        { "label": "Vibrant", "set": { "display/post_fx": "vibrant" } }
+      ],
+      "defaults": { "display/post_fx": "off" }
+    },
+    {
+      "id": "volume", "label": "Volume", "group": "Audio",
+      "slider": { "key": "audio/volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" },
+      "defaults": { "audio/volume": "100" }
+    },
+    {
+      "id": "unfocused", "label": "Mute in the Background", "group": "Audio",
+      "choices": [
+        { "label": "Off", "set": { "audio/mute_unfocused": "0" } },
+        { "label": "On", "set": { "audio/mute_unfocused": "1" } }
+      ],
+      "defaults": { "audio/mute_unfocused": "0" }
+    },
+    {
+      "id": "preset", "label": "Keyboard & Mouse Layout", "group": "Controls",
+      "choices": [
+        { "label": "Classic", "set": { "input/control_preset": "classic" } },
+        { "label": "Modern (WASD and mouse)", "set": { "input/control_preset": "kbm" } }
+      ],
+      "defaults": { "input/control_preset": "classic" }
+    },
+    {
+      "id": "rumble", "label": "Rumble", "group": "Controls",
+      "choices": [
+        { "label": "On", "set": { "input/rumble": "1" } },
+        { "label": "Off", "set": { "input/rumble": "0" } }
+      ],
+      "defaults": { "input/rumble": "1" }
+    }
+  ],
+  "folders": {
+    "game": [{ "path": "{data}/game" }],
+    "saves": [{ "path": "{data}/mc0" }],
+    "savestates": [{ "path": "{data}/savestates" }],
+    "screenshots": [{ "path": "{data}/screenshots" }]
+  },
+  "actions": [
+    { "id": "savestates", "label": "Open Save States Folder", "open": "savestates" },
+    { "id": "screenshots", "label": "Open Screenshots Folder", "open": "screenshots" }
+  ],
+  "exit_codes": {
+    "20": "The game's files aren't unpacked yet. Set the game up again with your disc image."
+  }
+}

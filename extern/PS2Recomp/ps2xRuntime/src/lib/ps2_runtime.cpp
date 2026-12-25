@@ -519,6 +519,10 @@ namespace
 
     std::filesystem::path dothackUserDataDir()
     {
+        if (const char *data = std::getenv("RECOMPLAUNCHER_DATA"); data && data[0] != '\0')
+        {
+            return std::filesystem::path(data);
+        }
 #if defined(_WIN32)
         if (const char *localAppData = std::getenv("LOCALAPPDATA"); localAppData && localAppData[0] != '\0')
         {

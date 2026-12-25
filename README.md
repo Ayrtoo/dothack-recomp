@@ -12,6 +12,8 @@
 
 *Preserving the original PlayStation 2 experience while building a path toward native execution on modern systems.*
 
+<a href="https://recomplauncher.com/game/dothack-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 </div>
 
 ---
@@ -83,6 +85,8 @@ Verify the SHA-256 hash in PowerShell before running:
 Get-FileHash .\dothack-infection-recomp-setup.exe -Algorithm SHA256
 # Compare output against SHA256SUMS.txt
 ```
+
+**Prefer a plain folder?** `dothack-recomp-v<version>-windows-x64.zip` has all four games in one zip. [RecompLauncher](https://recomplauncher.com) installs it and sets each game up from your PAL `.iso`; on your own, add your game files as in step 3, or see [`dothack-recomp.exe`](docs/LAUNCHING_AND_CLI.md#one-program-for-all-four-games-dothack-recompexe).
 
 ### 2. Run the Installer
 1. Double-click the Setup `.exe` (no administrator privileges required; installs per-user by default).
@@ -193,6 +197,12 @@ To independently rebuild the four Setup `.exe` installers from source and verify
 
 This runs [packaging/windows/dothack_installer.iss](packaging/windows/dothack_installer.iss), generates `SHA256SUMS.txt`, and scans the resulting installers to confirm zero local/user paths are embedded.
 
+To build the all-in-one zip (all four games, no installer, with `recomplauncher.json` and the third-party licenses), run this after the installers so both end up in the same `SHA256SUMS.txt`:
+
+```powershell
+.\packaging\windows\build_zip.ps1 -OutDir dist\installers
+```
+
 See [docs/LAUNCHING_AND_CLI.md](docs/LAUNCHING_AND_CLI.md#13-building-regenerating--running-tests-on-windows) for individual targets, PAL recompilation pipeline (`tools/scripts/build_pal_pipeline.py`), and unit-test commands.
 
 ## Project Structure
@@ -212,8 +222,10 @@ dothack-recomp/
 ├── generated/pal/                # Generated base + 4 MWo3 overlay sources for all 4 PAL games
 ├── include/dothack/
 │   └── imoq_hooks.h              # Parameterized CyberConnect2 engine hook configuration
-├── packaging/windows/            # Reproducible Inno Setup Windows installer script & builder
+├── packaging/licenses/           # Third-party licenses shipped in the all-in-one zip
+├── packaging/windows/            # Inno Setup installer script & builder, all-in-one zip builder
 ├── src/
+│   ├── launcher/                 # dothack-recomp.exe: unpacks a PAL .iso & starts the chosen game
 │   ├── overlay_linker.cpp        # Shared IMOQ hooks (Hor+ 3D, 4:3 HUD/minimaps, battle UI, IOP free)
 │   └── games/                    # Per-game hook tables (infection/mutation/outbreak/quarantine)
 ├── tools/scripts/

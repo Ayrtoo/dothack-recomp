@@ -766,6 +766,51 @@ void register_pad_input_tests()
                      "Wide16x10 widescreen scale should be (4/3)/1.6");
         });
 
+        tc.Run("RECOMPLAUNCHER_DATA moves settings and save states, explicit overrides still win", [](TestCase &t)
+        {
+            auto setEnv = [](const char *name, const char *value)
+            {
+#if defined(_WIN32)
+                _putenv_s(name, value);
+#else
+                if (value[0] != '\0')
+                    setenv(name, value, 1);
+                else
+                    unsetenv(name);
+#endif
+            };
+            const char *names[] = {"RECOMPLAUNCHER_DATA", "DOTHACK_SETTINGS_PATH", "DOTHACK_SAVESTATE_DIR"};
+            std::string saved[3];
+            for (int i = 0; i < 3; ++i)
+            {
+                const char *value = std::getenv(names[i]);
+                saved[i] = value ? value : "";
+                setEnv(names[i], "");
+            }
+
+            PS2Runtime rt;
+            const std::filesystem::path data = "launcher-data";
+            const auto usualSettings = ps2_settings::settingsFilePath();
+            const auto usualSlot = rt.saveStateSlotPath(1);
+            t.IsTrue(usualSettings != data / "settings.ini", "settings.ini stays in its usual place by default");
+
+            setEnv("RECOMPLAUNCHER_DATA", "launcher-data");
+            t.IsTrue(ps2_settings::settingsFilePath() == data / "settings.ini", "settings.ini moves into the data folder");
+            t.IsTrue(rt.saveStateSlotPath(1).parent_path().parent_path() == data / "savestates", "save states move into the data folder");
+
+            setEnv("DOTHACK_SETTINGS_PATH", "own.ini");
+            setEnv("DOTHACK_SAVESTATE_DIR", "own-states");
+            t.IsTrue(ps2_settings::settingsFilePath() == std::filesystem::path("own.ini"), "DOTHACK_SETTINGS_PATH still wins");
+            t.IsTrue(rt.saveStateSlotPath(1).parent_path().parent_path() == std::filesystem::path("own-states"), "DOTHACK_SAVESTATE_DIR still wins");
+
+            for (const char *name : names)
+                setEnv(name, "");
+            t.IsTrue(ps2_settings::settingsFilePath() == usualSettings, "unset, settings.ini is back in its usual place");
+            t.IsTrue(rt.saveStateSlotPath(1) == usualSlot, "unset, save states are back in their usual place");
+            for (int i = 0; i < 3; ++i)
+                setEnv(names[i], saved[i].c_str());
+        });
+
         tc.Run("customizable controls, Modern KB+M preset, wheel pulses, and full INI persistence", [](TestCase &t)
                {
             ps2_stubs::PadAction act = ps2_stubs::PadAction::Count;
