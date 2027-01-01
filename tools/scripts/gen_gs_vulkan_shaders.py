@@ -326,6 +326,13 @@ class SpvBuilder:
         return self.op(OP_EXT_INST, res_ty, ext_id, inst_id, *args)
 
     def assemble(self) -> list[int]:
+        for idx, ins in enumerate(self.functions):
+            if (ins[0] & 0xFFFF) == OP_SELECTION_MERGE:
+                if idx + 1 >= len(self.functions) or (self.functions[idx + 1][0] & 0xFFFF) != OP_BRANCH_CONDITIONAL:
+                    raise AssertionError(
+                        f"SPIR-V violation: OpSelectionMerge at function instruction {idx} "
+                        "must immediately precede OpBranchConditional"
+                    )
         out = [SPIRV_MAGIC, SPIRV_VERSION_1_0, GENERATOR_ID, self._next_id, 0]
         for block in (self.caps, self.exts, [self.mem_model], self.entry_points, self.exec_modes, self.decorations, self.types_globals, self.functions):
             for ins in block:
@@ -592,8 +599,9 @@ def build_frag_shader() -> list[int]:
     # 1. Texture fetch & combine
     tme_lbl = b.new_id()
     tme_merge = b.new_id()
+    tme_cond = has_flag(c_flag_tme)
     b.emit_op(OP_SELECTION_MERGE, tme_merge, 0)
-    b.emit_op(OP_BRANCH_CONDITIONAL, has_flag(c_flag_tme), tme_lbl, tme_merge)
+    b.emit_op(OP_BRANCH_CONDITIONAL, tme_cond, tme_lbl, tme_merge)
     b.emit_op(OP_LABEL, tme_lbl)
 
     stq = b.load(v3, in_stq)
@@ -706,8 +714,9 @@ def build_frag_shader() -> list[int]:
     # 2. Alpha test (ate)
     ate_lbl = b.new_id()
     ate_merge = b.new_id()
+    ate_cond = has_flag(c_flag_ate)
     b.emit_op(OP_SELECTION_MERGE, ate_merge, 0)
-    b.emit_op(OP_BRANCH_CONDITIONAL, has_flag(c_flag_ate), ate_lbl, ate_merge)
+    b.emit_op(OP_BRANCH_CONDITIONAL, ate_cond, ate_lbl, ate_merge)
     b.emit_op(OP_LABEL, ate_lbl)
 
     ate_p = b.load(ut, b.access(pc_var, ut, SC_PUSH_CONSTANT, c_i12))
@@ -749,8 +758,9 @@ def build_frag_shader() -> list[int]:
     # 3. Fog (fge)
     fge_lbl = b.new_id()
     fge_merge = b.new_id()
+    fge_cond = has_flag(c_flag_fge)
     b.emit_op(OP_SELECTION_MERGE, fge_merge, 0)
-    b.emit_op(OP_BRANCH_CONDITIONAL, has_flag(c_flag_fge), fge_lbl, fge_merge)
+    b.emit_op(OP_BRANCH_CONDITIONAL, fge_cond, fge_lbl, fge_merge)
     b.emit_op(OP_LABEL, fge_lbl)
 
     fr = b.load(ft, b.access(pc_var, ft, SC_PUSH_CONSTANT, c_i4))
@@ -1189,8 +1199,9 @@ def build_flow_guide_hud_frag_shader() -> list[int]:
     # 1. Texture fetch & alpha combine
     tme_lbl = b.new_id()
     tme_merge = b.new_id()
+    tme_cond = has_flag(c_flag_tme)
     b.emit_op(OP_SELECTION_MERGE, tme_merge, 0)
-    b.emit_op(OP_BRANCH_CONDITIONAL, has_flag(c_flag_tme), tme_lbl, tme_merge)
+    b.emit_op(OP_BRANCH_CONDITIONAL, tme_cond, tme_lbl, tme_merge)
     b.emit_op(OP_LABEL, tme_lbl)
 
     stq = b.load(v3, in_stq)
@@ -1291,8 +1302,9 @@ def build_flow_guide_hud_frag_shader() -> list[int]:
     ate_p = b.load(ut, b.access(pc_var, ut, SC_PUSH_CONSTANT, c_i12))
     ate_lbl = b.new_id()
     ate_merge = b.new_id()
+    ate_cond = has_flag(c_flag_ate)
     b.emit_op(OP_SELECTION_MERGE, ate_merge, 0)
-    b.emit_op(OP_BRANCH_CONDITIONAL, has_flag(c_flag_ate), ate_lbl, ate_merge)
+    b.emit_op(OP_BRANCH_CONDITIONAL, ate_cond, ate_lbl, ate_merge)
     b.emit_op(OP_LABEL, ate_lbl)
 
     atst = b.op(OP_BITWISE_AND, ut, ate_p, c_u7)

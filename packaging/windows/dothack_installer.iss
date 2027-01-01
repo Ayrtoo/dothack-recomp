@@ -32,8 +32,8 @@
 [Setup]
 AppId={#AppId}
 AppName={#GameTitle} (dothack-recomp)
-AppVersion=0.2.0
-AppVerName={#GameTitle} Native Recompilation v0.2.0
+AppVersion=0.2.1
+AppVerName={#GameTitle} Native Recompilation v0.2.1
 AppPublisher=dothack-recomp Contributors
 AppPublisherURL=https://github.com/Ayrtoo/dothack-recomp
 AppSupportURL=https://github.com/Ayrtoo/dothack-recomp
