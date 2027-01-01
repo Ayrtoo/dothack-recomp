@@ -295,6 +295,12 @@ dothack_add_sibling_game(
     "game/quarantine-pal/HACK.04${_DOTHACK_PAL_LANG_UP}"
 )
 
+# Front program for the all-in-one Windows zip (disc unpacking + game selection)
+if(WIN32)
+    add_subdirectory(src/launcher)
+    list(APPEND DOTHACK_ALL_GAME_TARGETS dothack_launcher)
+endif()
+
 add_custom_target(dothack_all
     DEPENDS ${DOTHACK_ALL_GAME_TARGETS}
 )

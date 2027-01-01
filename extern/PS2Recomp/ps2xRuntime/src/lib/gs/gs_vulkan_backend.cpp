@@ -450,6 +450,8 @@ namespace
     {
         if (isPipelineCacheDisabledByEnv())
             return {};
+        if (const char *data = std::getenv("RECOMPLAUNCHER_DATA"); data && data[0] != '\0')
+            return std::filesystem::path(data) / "cache" / "vk_pipeline_cache.bin";
 #if defined(_WIN32)
         const char *base = std::getenv("LOCALAPPDATA");
         if (!base || base[0] == '\0')

@@ -230,6 +230,10 @@ namespace ps2_settings
         {
             return std::filesystem::path(overridePath);
         }
+        if (const char *data = std::getenv("RECOMPLAUNCHER_DATA"); data && data[0] != '\0')
+        {
+            return std::filesystem::path(data) / "settings.ini";
+        }
 #if defined(_WIN32)
         if (const char *localAppData = std::getenv("LOCALAPPDATA"); localAppData && localAppData[0] != '\0')
         {
