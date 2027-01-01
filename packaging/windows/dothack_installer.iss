@@ -28,12 +28,15 @@
 #ifndef OutBaseName
   #error "OutBaseName must be defined via /DOutBaseName=..."
 #endif
+#ifndef AppVersion
+  #define AppVersion "0.2.2"
+#endif
 
 [Setup]
 AppId={#AppId}
 AppName={#GameTitle} (dothack-recomp)
-AppVersion=0.2.1
-AppVerName={#GameTitle} Native Recompilation v0.2.1
+AppVersion={#AppVersion}
+AppVerName={#GameTitle} Native Recompilation v{#AppVersion}
 AppPublisher=dothack-recomp Contributors
 AppPublisherURL=https://github.com/Ayrtoo/dothack-recomp
 AppSupportURL=https://github.com/Ayrtoo/dothack-recomp

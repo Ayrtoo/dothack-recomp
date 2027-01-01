@@ -1,4 +1,7 @@
-# Launching & CLI Reference — `.hack//IMOQ` Quadrilogy (PAL)
+# Launching & CLI Reference — `.hack//IMOQ` Quadrilogy (Europe / PAL)
+
+> [!IMPORTANT]
+> **European (PAL) Discs Only:** This recompilation was built, run, and tested exclusively using the **European (PAL) PlayStation 2 releases** listed below (`En,Fr,De,Es,It`). US/NTSC (`SLUS-*`) and Japanese (`SLPS-*`) disc images are **not** supported.
 
 This document covers all ways to launch, configure, control, customize, share Memory Card saves across, and build the native Windows static recompilations of the complete **`.hack//IMOQ` PAL quadrilogy**:
 

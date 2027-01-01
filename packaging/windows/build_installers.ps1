@@ -16,6 +16,7 @@
 param(
     [string]$BuildDir = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'build\app'),
     [string]$OutDir   = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'dist\installers'),
+    [string]$Version  = '',
     [string]$IsccPath = '',
     [string[]]$ExtraPiiPatterns = @(),
     [switch]$SkipPiiCheck
@@ -25,6 +26,15 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $binDir   = Join-Path $BuildDir 'extern\PS2Recomp\ps2xRuntime'
 $issFile  = Join-Path $PSScriptRoot 'dothack_installer.iss'
+
+if (-not $Version) {
+    $cmakeText = Get-Content -Path (Join-Path $repoRoot 'CMakeLists.txt') -Raw
+    if ($cmakeText -notmatch '(?m)^\s*VERSION\s+(\d+\.\d+\.\d+)') {
+        throw "No project version found in CMakeLists.txt. Pass -Version."
+    }
+    $Version = $Matches[1]
+}
+Write-Host ("Packaging version: v{0}" -f $Version) -ForegroundColor Cyan
 
 if (-not (Test-Path $issFile)) {
     throw "Inno Setup script not found: $issFile"
@@ -149,6 +159,15 @@ try {
         if (Test-Path (Join-Path $repoRoot 'docs\LAUNCHING_AND_CLI.md')) {
             Copy-Item -Path (Join-Path $repoRoot 'docs\LAUNCHING_AND_CLI.md') -Destination (Join-Path $stage 'docs') -Force
         }
+        $licensesSrc = Join-Path $repoRoot 'packaging\licenses'
+        if (Test-Path $licensesSrc) {
+            $licensesDst = Join-Path $stage 'licenses'
+            New-Item -ItemType Directory -Force -Path $licensesDst | Out-Null
+            Copy-Item -Path (Join-Path $licensesSrc '*.txt') -Destination $licensesDst -Force
+            if (Test-Path (Join-Path $repoRoot 'extern\PS2Recomp\LICENSE')) {
+                Copy-Item -Path (Join-Path $repoRoot 'extern\PS2Recomp\LICENSE') -Destination (Join-Path $licensesDst 'PS2Recomp.txt') -Force
+            }
+        }
 
         $placeText = @"
 $($g.Title) ($($g.Serial)) - Game Assets Required
@@ -253,6 +272,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Configure Display.ps1"
             ("/DStageDir={0}" -f $stage),
             ("/DOutDir={0}" -f $OutDir),
             ("/DOutBaseName={0}" -f $g.OutBaseName),
+            ("/DAppVersion={0}" -f $Version),
             '/Q',
             $issFile
         )

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": ".hack//Mutation",
+  "wikidata": "Q2806418",
+  "system": "PS2",
+  "type": "recomp",
+  "project": ".hack//Recompilation",
+  "status": "released",
+  "targets": ["Windows"],
+  "toolchain": "PS2Recomp",
+  "approach": "Static MIPS recompilation of the base ELF and MWo3 overlays with a hardware Vulkan GS backend.",
+  "original": {
+    "region": "Europe",
+    "serial": "SLES-52467",
+    "sha1": "25fa4e28846a9505c41c3d58974edf117f3637dc",
+    "crc32": "740c91ea",
+    "size": 3309305856
+  },
+  "maintainers": [
+    {
+      "name": "Ayrtoo",
+      "link": "https://github.com/Ayrtoo"
+    }
+  ],
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "in": "repo",
+      "format": "recomplauncher"
+    }
+  ],
+  "help": [
+    "Full-campaign playtesting",
+    "US (NTSC-U) region parity",
+    "Linux / Steam Deck testing"
+  ],
+  "notes": "Built, run, and tested using the European (PAL, En/Fr/De/Es/It) PS2 release. Includes hardware Vulkan GS (1x-4x, 4x MSAA, 16x AF, optional 60 FPS GPU interpolation), Hor+ widescreen, SPU2 hardware reverb, DualSense/XInput support, save states, and shared mc0 carryover across Part 1 to Part 4."
+}

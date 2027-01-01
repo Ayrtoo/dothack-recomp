@@ -43,6 +43,7 @@ compile_commands.json
 # Logs / diagnostics
 *.log
 /logs/
+imgui.ini
 
 # Python
 __pycache__/

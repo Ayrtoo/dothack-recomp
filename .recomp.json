@@ -1,0 +1,38 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": ".hack//Infection",
+  "wikidata": "Q2715810",
+  "system": "PS2",
+  "type": "recomp",
+  "project": ".hack//Recompilation",
+  "status": "released",
+  "targets": ["Windows"],
+  "toolchain": "PS2Recomp",
+  "approach": "Static MIPS recompilation of the base ELF and MWo3 overlays with a hardware Vulkan GS backend.",
+  "original": {
+    "region": "Europe",
+    "serial": "SLES-52237",
+    "sha1": "4628b96ce42fb07e255dfb2ec454182c2ba72656",
+    "crc32": "7583ed63",
+    "size": 2960130048
+  },
+  "maintainers": [
+    {
+      "name": "Ayrtoo",
+      "link": "https://github.com/Ayrtoo"
+    }
+  ],
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "in": "repo",
+      "format": "recomplauncher"
+    }
+  ],
+  "help": [
+    "Full-campaign playtesting",
+    "US (NTSC-U) region parity",
+    "Linux / Steam Deck testing"
+  ],
+  "notes": "Built, run, and tested using the European (PAL, En/Fr/De/Es/It) PS2 release. Includes hardware Vulkan GS (1x-4x, 4x MSAA, 16x AF, optional 60 FPS GPU interpolation), Hor+ widescreen, SPU2 hardware reverb, DualSense/XInput support, save states, and shared mc0 carryover across Part 1 to Part 4."
+}
